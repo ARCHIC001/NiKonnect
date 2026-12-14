@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=1080, initial-scale=1.0"/>
+  <style>
+    
+    @font-face {
+      font-family: 'Jura';
+      src: url('/app/src/main/res/font/jura_wght.ttf') format('truetype');
+      font-weight: 300 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'BarlowSC';
+      src: url('/app/src/main/res/font/barlow_sc_regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'BarlowSC';
+      src: url('/app/src/main/res/font/barlow_sc_medium.ttf') format('truetype');
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'BarlowSC';
+      src: url('/app/src/main/res/font/barlow_sc_semibold.ttf') format('truetype');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'BarlowSC';
+      src: url('/app/src/main/res/font/barlow_sc_bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #06070A;
+      color: #F5F6F8;
+      font-family: 'BarlowSC', 'PingFang SC', 'Hiragino Sans GB', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .poster {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      padding: 58px 64px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(ellipse 900px 680px at 50% 42%, rgba(230, 190, 78, 0.085), transparent 68%),
+        radial-gradient(ellipse 760px 600px at 82% 24%, rgba(122, 153, 194, 0.08), transparent 65%),
+        linear-gradient(180deg, #0D1017 0%, #090A0F 48%, #06070A 100%);
+      overflow: hidden;
+    }
+
+    .poster::before {
+      content: '';
+      position: absolute;
+      inset: 22px;
+      border-radius: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.045);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .bg-reticle-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-reticle-wrap .reticle-svg {
+      display: block;
+    }
+
+    .topbar, .hero-head, .stage, .bottom-area, .footerbar {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Top Brand Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-icon-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+      object-fit: cover;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #E6BE4E, #C99D2E);
+      box-shadow: 0 0 14px rgba(230, 190, 78, 0.65);
+    }
+
+    .brand-wordmark {
+      font-family: 'Jura', 'BarlowSC', sans-serif;
+      font-size: 29px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #F5F6F8;
+      line-height: 1;
+    }
+
+    .brand-wordmark .ni {
+      color: #E6BE4E;
+    }
+
+    .top-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pill-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(230, 190, 78, 0.11);
+      border: 1px solid rgba(230, 190, 78, 0.42);
+      color: #E6BE4E;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .pill-glass {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(22, 24, 32, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #D5D9E4;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    .title-font {
+      font-family: 'Jura', 'PingFang SC', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    .engraved {
+      font-family: 'BarlowSC', sans-serif;
+      letter-spacing: 0.9px;
+    }
+
+    /* Typography Hierarchy */
+    .hero-head {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .hero-head.centered {
+      align-items: center;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: rgba(230, 190, 78, 0.11);
+      border: 1px solid rgba(230, 190, 78, 0.36);
+      color: #E6BE4E;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+    }
+
+    .eyebrow .mini-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #E6BE4E;
+    }
+
+    h1.headline {
+      font-family: 'Jura', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+      font-size: 68px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.6px;
+      color: #F5F6F8;
+    }
+
+    h1.headline.cover-xl {
+      font-size: 74px;
+      line-height: 1.14;
+    }
+
+    h1.headline .gold {
+      background: linear-gradient(135deg, #F5D77F 0%, #E6BE4E 55%, #C99D2E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 25px;
+      line-height: 1.44;
+      color: #9AA1B2;
+      font-weight: 400;
+    }
+
+    .subtitle strong {
+      color: #E5E8F0;
+      font-weight: 600;
+    }
+
+    /* Stage & Phone Hardware Bezel */
+    .stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0;
+    }
+
+    .phone-frame {
+      position: relative;
+      padding: 11px;
+      border-radius: 44px;
+      background: linear-gradient(155deg, rgba(255,255,255,0.22) 0%, rgba(120,128,150,0.16) 28%, rgba(28,32,42,0.95) 65%, rgba(255,255,255,0.12) 100%);
+      box-shadow:
+        0 34px 80px rgba(0, 0, 0, 0.78),
+        0 0 0 1px rgba(255, 255, 255, 0.14),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+
+    .phone-speaker {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(154, 161, 178, 0.35);
+      z-index: 5;
+    }
+
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1080 / 2234;
+      border-radius: 34px;
+      overflow: hidden;
+      background: #090A0F;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    .phone-screen img {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 108.5049%;
+      top: -2.5962%;
+      display: block;
+      user-select: none;
+    }
+
+    .phone-gesture-bar {
+      position: absolute;
+      bottom: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30%;
+      height: 3.5px;
+      border-radius: 99px;
+      background: rgba(245, 246, 248, 0.26);
+      z-index: 4;
+    }
+
+    .phone-glass-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255,255,255,0.065) 0%, transparent 28%, transparent 100%);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .dual-spread {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-elev-up-back {
+      position: relative;
+      z-index: 1;
+      filter: brightness(0.96);
+    }
+
+    .phone-elev-down-front {
+      position: relative;
+      z-index: 3;
+      box-shadow:
+        0 44px 100px rgba(0, 0, 0, 0.88),
+        0 0 0 1px rgba(255, 255, 255, 0.18),
+        inset 0 1px 1px rgba(255, 255, 255, 0.30);
+    }
+
+    /* Floating Callout Badges */
+    .float-chip {
+      position: absolute;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(28, 31, 42, 0.94), rgba(16, 18, 26, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(18px);
+      white-space: nowrap;
+    }
+
+    .float-chip.gold-edge {
+      border-color: rgba(230, 190, 78, 0.50);
+      background: linear-gradient(180deg, rgba(35, 31, 22, 0.95), rgba(18, 17, 14, 0.94));
+    }
+
+    .float-chip .fc-k {
+      font-size: 18px;
+      color: #9AA1B2;
+      font-weight: 500;
+    }
+
+    .float-chip .fc-v {
+      font-size: 20px;
+      color: #F5F6F8;
+      font-weight: 700;
+    }
+
+    .float-chip.gold-edge .fc-v {
+      color: #E6BE4E;
+    }
+
+    /* Smoked Liquid Glass Cards */
+    .glass-card {
+      background: linear-gradient(180deg, rgba(22, 24, 32, 0.88) 0%, rgba(16, 18, 24, 0.78) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.20);
+      border-radius: 26px;
+      padding: 24px 28px;
+    }
+
+    .glass-card.gold-rim {
+      background: linear-gradient(180deg, rgba(36, 31, 20, 0.86) 0%, rgba(18, 17, 14, 0.88) 100%);
+      border-color: rgba(230, 190, 78, 0.45);
+      box-shadow:
+        0 22px 50px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(245, 215, 127, 0.30);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'BarlowSC', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      color: #E6BE4E;
+      margin-bottom: 8px;
+    }
+
+    .card-kicker.sky {
+      color: #8FB4E6;
+    }
+
+    .card-kicker.green {
+      color: #34C77B;
+    }
+
+    .card-title {
+      font-family: 'Jura', 'PingFang SC', sans-serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: #F5F6F8;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .card-desc {
+      font-size: 20px;
+      line-height: 1.48;
+      color: #9AA1B2;
+    }
+
+    .card-desc strong {
+      color: #E8EBF2;
+      font-weight: 600;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .spec-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 19px;
+      font-weight: 600;
+      color: #ECEEF4;
+    }
+
+    .spec-chip.active {
+      background: #F4F5F7;
+      border-color: #F4F5F7;
+      color: #0B0C10;
+    }
+
+    .spec-chip.gold {
+      background: rgba(230, 190, 78, 0.14);
+      border-color: rgba(230, 190, 78, 0.48);
+      color: #E6BE4E;
+    }
+
+    .cover-pill {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 24px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(22, 24, 32, 0.88), rgba(16, 18, 24, 0.78));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .cover-pill-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(230, 190, 78, 0.12);
+      border: 1px solid rgba(230, 190, 78, 0.34);
+      color: #E6BE4E;
+      font-size: 20px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .cover-pill-title {
+      font-family: 'Jura', 'PingFang SC', sans-serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: #F5F6F8;
+      line-height: 1.25;
+    }
+
+    .cover-pill-sub {
+      font-size: 18px;
+      color: #9AA1B2;
+      margin-top: 2px;
+    }
+
+    /* Footer Progress Chrome */
+    .footerbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 18px;
+      margin-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.085);
+    }
+
+    .footer-meta {
+      font-family: 'BarlowSC', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 1.1px;
+      color: #636A7B;
+    }
+
+    .footer-progress {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pager-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pager-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(154, 161, 178, 0.25);
+    }
+
+    .pager-dot.on {
+      width: 24px;
+      background: linear-gradient(90deg, #E6BE4E, #C99D2E);
+    }
+
+    .page-num {
+      font-family: 'Jura', 'BarlowSC', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #9AA1B2;
+    }
+    
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <div class="bg-reticle-wrap" style="padding-top: -10%">
+      
+    <svg class="reticle-svg" width="900" height="900" viewBox="0 0 900 900" style="opacity: 0.8">
+      
+        <defs>
+          <radialGradient id="amberHalo" cx="50%" cy="48%" r="50%">
+            <stop offset="0%" stop-color="#E6BE4E" stop-opacity="0.16"/>
+            <stop offset="48%" stop-color="#C99D2E" stop-opacity="0.06"/>
+            <stop offset="100%" stop-color="#090A0F" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="lensCoating" x1="15%" y1="15%" x2="85%" y2="85%">
+            <stop offset="0%" stop-color="#E6BE4E" stop-opacity="0.38"/>
+            <stop offset="32%" stop-color="#34C77B" stop-opacity="0.22"/>
+            <stop offset="68%" stop-color="#8FB4E6" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#E55366" stop-opacity="0.22"/>
+          </linearGradient>
+        </defs>
+        <circle cx="450.0" cy="450.0" r="441.0" fill="url(#amberHalo)"/>
+        <circle cx="450.0" cy="450.0" r="250.2" fill="none" stroke="url(#lensCoating)" stroke-width="1.8"/>
+        
+      <circle cx="450.0" cy="450.0" r="409.5" fill="none" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1"/>
+      <circle cx="450.0" cy="450.0" r="328.5" fill="none" stroke="#E6BE4E" stroke-opacity="0.22" stroke-width="1"/>
+      <circle cx="450.0" cy="450.0" r="180.1" fill="none" stroke="#9AA1B2" stroke-opacity="0.10" stroke-width="1" stroke-dasharray="4 6"/>
+      <line x1="851.5" y1="450.0" x2="867.5" y2="450.0" stroke="#E6BE4E" stroke-opacity="0.42" stroke-width="1.6"/><line x1="855.5" y1="485.5" x2="860.4" y2="485.9" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="850.8" y1="520.7" x2="855.7" y2="521.5" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="843.1" y1="555.3" x2="848.0" y2="556.6" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="832.5" y1="589.2" x2="837.2" y2="590.9" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="818.9" y1="622.0" x2="823.4" y2="624.1" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="800.3" y1="652.2" x2="809.0" y2="657.2" stroke="#E6BE4E" stroke-opacity="0.28" stroke-width="1.1"/><line x1="783.4" y1="683.4" x2="787.5" y2="686.3" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="761.8" y1="711.6" x2="765.6" y2="714.8" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="737.8" y1="737.8" x2="741.3" y2="741.3" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="711.6" y1="761.8" x2="714.8" y2="765.6" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="683.4" y1="783.4" x2="686.3" y2="787.5" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="652.2" y1="800.3" x2="657.2" y2="809.0" stroke="#E6BE4E" stroke-opacity="0.28" stroke-width="1.1"/><line x1="622.0" y1="818.9" x2="624.1" y2="823.4" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="589.2" y1="832.5" x2="590.9" y2="837.2" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="555.3" y1="843.1" x2="556.6" y2="848.0" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="520.7" y1="850.8" x2="521.5" y2="855.7" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="485.5" y1="855.5" x2="485.9" y2="860.4" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="450.0" y1="851.5" x2="450.0" y2="867.5" stroke="#E6BE4E" stroke-opacity="0.42" stroke-width="1.6"/><line x1="414.5" y1="855.5" x2="414.1" y2="860.4" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="379.3" y1="850.8" x2="378.5" y2="855.7" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="344.7" y1="843.1" x2="343.4" y2="848.0" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="310.8" y1="832.5" x2="309.1" y2="837.2" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="278.0" y1="818.9" x2="275.9" y2="823.4" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="247.8" y1="800.3" x2="242.8" y2="809.0" stroke="#E6BE4E" stroke-opacity="0.28" stroke-width="1.1"/><line x1="216.6" y1="783.4" x2="213.7" y2="787.5" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="188.4" y1="761.8" x2="185.2" y2="765.6" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="162.2" y1="737.8" x2="158.7" y2="741.3" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="138.2" y1="711.6" x2="134.4" y2="714.8" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="116.6" y1="683.4" x2="112.5" y2="686.3" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="99.7" y1="652.2" x2="91.0" y2="657.2" stroke="#E6BE4E" stroke-opacity="0.28" stroke-width="1.1"/><line x1="81.1" y1="622.0" x2="76.6" y2="624.1" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="67.5" y1="589.2" x2="62.8" y2="590.9" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="56.9" y1="555.3" x2="52.0" y2="556.6" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="49.2" y1="520.7" x2="44.3" y2="521.5" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="44.5" y1="485.5" x2="39.6" y2="485.9" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="48.5" y1="450.0" x2="32.5" y2="450.0" stroke="#E6BE4E" stroke-opacity="0.42" stroke-width="1.6"/><line x1="44.5" y1="414.5" x2="39.6" y2="414.1" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="49.2" y1="379.3" x2="44.3" y2="378.5" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="56.9" y1="344.7" x2="52.0" y2="343.4" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="67.5" y1="310.8" x2="62.8" y2="309.1" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="81.1" y1="278.0" x2="76.6" y2="275.9" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="99.7" y1="247.7" x2="91.0" y2="242.7" stroke="#E6BE4E" stroke-opacity="0.28" stroke-width="1.1"/><line x1="116.6" y1="216.6" x2="112.5" y2="213.7" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="138.2" y1="188.4" x2="134.4" y2="185.2" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="162.2" y1="162.2" x2="158.7" y2="158.7" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="188.4" y1="138.2" x2="185.2" y2="134.4" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="216.6" y1="116.6" x2="213.7" y2="112.5" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="247.7" y1="99.7" x2="242.7" y2="91.0" stroke="#E6BE4E" stroke-opacity="0.28" stroke-width="1.1"/><line x1="278.0" y1="81.1" x2="275.9" y2="76.6" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="310.8" y1="67.5" x2="309.1" y2="62.8" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="344.7" y1="56.9" x2="343.4" y2="52.0" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="379.3" y1="49.2" x2="378.5" y2="44.3" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="414.5" y1="44.5" x2="414.1" y2="39.6" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="450.0" y1="48.5" x2="450.0" y2="32.5" stroke="#E6BE4E" stroke-opacity="0.42" stroke-width="1.6"/><line x1="485.5" y1="44.5" x2="485.9" y2="39.6" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="520.7" y1="49.2" x2="521.5" y2="44.3" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="555.3" y1="56.9" x2="556.6" y2="52.0" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="589.2" y1="67.5" x2="590.9" y2="62.8" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="622.0" y1="81.1" x2="624.1" y2="76.6" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="652.2" y1="99.7" x2="657.2" y2="91.0" stroke="#E6BE4E" stroke-opacity="0.28" stroke-width="1.1"/><line x1="683.4" y1="116.6" x2="686.3" y2="112.5" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="711.6" y1="138.2" x2="714.8" y2="134.4" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="737.8" y1="162.2" x2="741.3" y2="158.7" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="761.8" y1="188.4" x2="765.6" y2="185.2" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="783.4" y1="216.6" x2="787.5" y2="213.7" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="800.3" y1="247.7" x2="809.0" y2="242.7" stroke="#E6BE4E" stroke-opacity="0.28" stroke-width="1.1"/><line x1="818.9" y1="278.0" x2="823.4" y2="275.9" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="832.5" y1="310.8" x2="837.2" y2="309.1" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="843.1" y1="344.7" x2="848.0" y2="343.4" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="850.8" y1="379.3" x2="855.7" y2="378.5" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="855.5" y1="414.5" x2="860.4" y2="414.1" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="767.5" y1="450.0" x2="778.5" y2="450.0" stroke="#E6BE4E" stroke-opacity="0.34" stroke-width="1.1"/><line x1="762.5" y1="533.7" x2="767.3" y2="535.0" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="730.2" y1="611.8" x2="734.5" y2="614.2" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="678.7" y1="678.7" x2="682.3" y2="682.3" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="611.8" y1="730.2" x2="614.2" y2="734.5" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="533.7" y1="762.5" x2="535.0" y2="767.3" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="450.0" y1="767.5" x2="450.0" y2="778.5" stroke="#E6BE4E" stroke-opacity="0.34" stroke-width="1.1"/><line x1="366.3" y1="762.5" x2="365.0" y2="767.3" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="288.3" y1="730.2" x2="285.8" y2="734.5" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="221.3" y1="678.7" x2="217.7" y2="682.3" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="169.8" y1="611.8" x2="165.5" y2="614.2" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="137.5" y1="533.7" x2="132.7" y2="535.0" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="132.5" y1="450.0" x2="121.5" y2="450.0" stroke="#E6BE4E" stroke-opacity="0.34" stroke-width="1.1"/><line x1="137.5" y1="366.3" x2="132.7" y2="365.0" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="169.8" y1="288.2" x2="165.5" y2="285.8" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="221.3" y1="221.3" x2="217.7" y2="217.7" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="288.2" y1="169.8" x2="285.7" y2="165.5" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="366.3" y1="137.5" x2="365.0" y2="132.7" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="450.0" y1="132.5" x2="450.0" y2="121.5" stroke="#E6BE4E" stroke-opacity="0.34" stroke-width="1.1"/><line x1="533.7" y1="137.5" x2="535.0" y2="132.7" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="611.8" y1="169.8" x2="614.2" y2="165.5" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="678.7" y1="221.3" x2="682.3" y2="217.7" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="730.2" y1="288.2" x2="734.5" y2="285.7" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="762.5" y1="366.3" x2="767.3" y2="365.0" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/>
+      <path d="M 265.3 243.3 L 243.3 243.3 L 243.3 265.3" fill="none" stroke="#E6BE4E" stroke-opacity="0.34" stroke-width="1.5" stroke-linecap="round"/><path d="M 634.7 243.3 L 656.7 243.3 L 656.7 265.3" fill="none" stroke="#E6BE4E" stroke-opacity="0.34" stroke-width="1.5" stroke-linecap="round"/><path d="M 634.7 656.7 L 656.7 656.7 L 656.7 634.7" fill="none" stroke="#E6BE4E" stroke-opacity="0.34" stroke-width="1.5" stroke-linecap="round"/><path d="M 265.3 656.7 L 243.3 656.7 L 243.3 634.7" fill="none" stroke="#E6BE4E" stroke-opacity="0.34" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    
+    </div>
+
+    <header class="topbar">
+      <div class="brand-lockup">
+        <img class="brand-icon-thumb" src="/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="NiKonnect"/>
+        <span class="brand-wordmark"><span class="ni">Ni</span>Konnect</span>
+      </div>
+      <div class="top-meta">
+        <span class="pill-glass">AI ULTRA HDR</span>
+        <span class="pill-gold title-font">04 / 07</span>
+      </div>
+    </header>
+
+    
+    <section class="hero-head centered">
+      <div class="eyebrow"><span class="mini-dot"></span><span>端侧 AI ULTRA HDR · ICLR 2025</span></div>
+      <h1 class="headline">普通 JPG 也能发光<br/><span class="gold">原生 Ultra HDR 升格</span></h1>
+      <p class="subtitle">下载直出即自动写入标准 Gain Map，手机相册即刻激发通透高光</p>
+    </section>
+    
+
+    <main class="stage">
+      <div style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+    <div class="phone-frame " style="width: 448px;">
+      <div class="phone-speaker"></div>
+      <div class="phone-screen">
+        <img src="/docs/screenshots/photo-download-sheet.png" alt="NiKonnect UI"/>
+        <div class="phone-gesture-bar"></div>
+        <div class="phone-glass-sheen"></div>
+      </div>
+    </div>
+    
+    <div class="float-chip gold-edge" style="right: 18px; top: 88px; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px 22px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:14px;">
+        <span class="engraved" style="font-size: 14px; color: #E6BE4E;">GAIN MAP BOOST</span>
+        <svg width="46" height="18" viewBox="0 0 46 18" fill="none">
+          <path d="M2 15 C 16 15, 22 14, 29 9 C 34 5, 39 2, 44 2" stroke="#E6BE4E" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M2 15 L 44 15" stroke="rgba(154,161,178,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
+        </svg>
+      </div>
+      <span style="font-size: 28px; font-weight: 700; color: #F5F6F8;">5.0× <span style="font-size: 18px; color: #9AA1B2; font-weight: 500;">(+2.32 Stops)</span></span>
+      <span style="font-size: 16px; color: #9AA1B2;">暗部不发灰 · 仅提亮高光</span>
+    </div>
+    
+    <div class="float-chip" style="left: 16px; top: 276px; flex-direction: column; align-items: flex-start; gap: 5px; padding: 14px 20px;">
+      <span class="engraved" style="font-size: 14px; color: #8FB4E6;">NEF+JPG PAIR</span>
+      <span style="font-size: 21px; font-weight: 700; color: #F5F6F8;">原图 · 12 MP · 5 MP</span>
+      <span style="font-size: 16px; color: #9AA1B2;">支持协同勾选 NEF 源文件</span>
+    </div>
+    </div>
+    </main>
+
+    <section class="bottom-area">
+      
+    <div class="grid-3">
+      <div class="glass-card" style="padding: 22px;">
+        <div class="card-kicker">PAPER MODEL</div>
+        <div class="card-title engraved" style="font-size: 27px; color: #E6BE4E;">ICLR 2025</div>
+        <div class="card-desc" style="font-size: 18px;">基于开源 <strong>GMNet</strong> 双分支增益图网络，高光判断更懂摄影语义</div>
+      </div>
+      <div class="glass-card" style="padding: 22px;">
+        <div class="card-kicker sky">ON-DEVICE FP16</div>
+        <div class="card-title engraved" style="font-size: 27px;">3.41 MB</div>
+        <div class="card-desc" style="font-size: 18px;">半精度轻量化打包 + 导向滤波防光晕，全程断网本机秒算</div>
+      </div>
+      <div class="glass-card" style="padding: 22px;">
+        <div class="card-kicker green">DUAL ENGINE</div>
+        <div class="card-title" style="font-size: 26px;">双引擎切换</div>
+        <div class="card-desc" style="font-size: 18px;">默认 AI 智能模型，也可在设置切至极速算法或随时关闭</div>
+      </div>
+    </div>
+    
+    </section>
+
+    <footer class="footerbar">
+      <div class="footer-meta">NIKON Z SERIES · ANDROID 13+ · v2.0.0 · 100% LOCAL</div>
+      <div class="footer-progress">
+        <div class="pager-dots"><span class="pager-dot"></span><span class="pager-dot"></span><span class="pager-dot"></span><span class="pager-dot on"></span><span class="pager-dot"></span><span class="pager-dot"></span><span class="pager-dot"></span></div>
+        <span class="page-num">04 / 07</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

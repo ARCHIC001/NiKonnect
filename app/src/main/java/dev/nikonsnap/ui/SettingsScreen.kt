@@ -186,9 +186,9 @@ fun SettingsScreen(
             SwitchSettingRow(
                 title = "按机型与拍摄年月归档",
                 subtitle = if (organizeByModelAndDate) {
-                    "Pictures / Movies / Nikonsnap/<机型>/<YYYYMM>"
+                    "Pictures / Movies / NiKonnect/<机型>/<YYYYMM>"
                 } else {
-                    "Pictures / Movies / Nikonsnap"
+                    "Pictures / Movies / NiKonnect"
                 },
                 checked = organizeByModelAndDate,
                 onCheckedChange = onOrganizeChange,
@@ -314,7 +314,7 @@ fun SettingsScreen(
             }
             Spacer(Modifier.height(6.dp))
             MixedText(
-                text = "内置 5 款尼康与 RED 官方 LUT 及 5 款 NikonSnap 自研 LUT，支持导入任意 33×/65× .cube",
+                text = "内置 5 款尼康与 RED 官方 LUT 及 5 款 NiKonnect 自研 LUT，支持导入任意 33×/65× .cube",
                 style = NikonsnapType.caption,
                 color = p.inkSecondary,
             )
@@ -362,9 +362,9 @@ fun SettingsScreen(
 
         // About Glass Card (consumer-grade copy, zero raw protocol numbers)
         LiquidGlassCard(cornerRadius = 24.dp, contentPadding = PaddingValues(18.dp)) {
-            Text("关于 NikonSnap", style = NikonsnapType.sectionTitle, color = p.ink)
+            Text("关于 NiKonnect", style = NikonsnapType.sectionTitle, color = p.ink)
             Spacer(Modifier.height(10.dp))
-            AboutInfoRow("应用版本", "NikonSnap · v${BuildConfig.VERSION_NAME}")
+            AboutInfoRow("应用版本", "NiKonnect · v${BuildConfig.VERSION_NAME}")
             GlassDivider()
             AboutInfoRow("连接方式", "尼康无线高速直连 · 局域网发现")
             GlassDivider()

@@ -58,6 +58,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dev.nikonsnap.camera.CameraStorage
@@ -263,10 +266,19 @@ fun ConnectScreen(
                     pulsing = statusPulsing,
                     dotSize = 9.dp,
                 )
+                val wordmarkText = remember(p.goldStart, p.ink) {
+                    buildAnnotatedString {
+                        withStyle(SpanStyle(color = p.goldStart)) {
+                            append("Ni")
+                        }
+                        withStyle(SpanStyle(color = p.ink)) {
+                            append("Konnect")
+                        }
+                    }
+                }
                 Text(
-                    text = "NikonSnap",
+                    text = wordmarkText,
                     style = NikonsnapType.wordmark,
-                    color = p.ink,
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -751,7 +763,7 @@ fun ConnectScreen(
                 Spacer(Modifier.height(12.dp))
                 GlassDivider()
                 Spacer(Modifier.height(12.dp))
-                GuideStep("03", "回到 NikonSnap，轻触中央光学镜头或点击「连接相机」（建议先关闭其他传图 App）")
+                GuideStep("03", "回到 NiKonnect，轻触中央光学镜头或点击「连接相机」（建议先关闭其他传图 App）")
                 Spacer(Modifier.height(12.dp))
                 GlassDivider()
                 Spacer(Modifier.height(12.dp))

@@ -38,7 +38,7 @@ class ConnectionService : Service() {
         manager.createNotificationChannel(channel)
         return Notification.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_launcher_foreground)
-            .setContentTitle("NikonSnap")
+            .setContentTitle("NiKonnect")
             .setContentText(statusText)
             .setOngoing(true)
             .setCategory(Notification.CATEGORY_SERVICE)

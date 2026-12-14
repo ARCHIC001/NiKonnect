@@ -8,11 +8,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -21,27 +23,43 @@ import androidx.compose.ui.unit.sp
 import dev.nikonsnap.R
 
 /**
- * Clean humanist Open Sans typography for general UI labels, telemetry,
- * cards, filenames, and metadata; paired with curated LG1056 camera
- * hardware engravings and SystemSans CJK fallback.
+ * Open-source Jura geometric typeface (SIL OFL 1.1) reserved for the
+ * brand wordmark, hero camera model titles, page titles, and section headings.
  */
-val OpenSansFontFamily = FontFamily(
-    Font(R.font.open_sans_regular, FontWeight.Normal),
-    Font(R.font.open_sans_semibold, FontWeight.Medium),
-    Font(R.font.open_sans_semibold, FontWeight.SemiBold),
-    Font(R.font.open_sans_bold, FontWeight.Bold),
+@OptIn(ExperimentalTextApi::class)
+val JuraFontFamily = FontFamily(
+    Font(
+        resId = R.font.jura_wght,
+        weight = FontWeight.Normal,
+        variationSettings = FontVariation.Settings(FontVariation.weight(400)),
+    ),
+    Font(
+        resId = R.font.jura_wght,
+        weight = FontWeight.Medium,
+        variationSettings = FontVariation.Settings(FontVariation.weight(500)),
+    ),
+    Font(
+        resId = R.font.jura_wght,
+        weight = FontWeight.SemiBold,
+        variationSettings = FontVariation.Settings(FontVariation.weight(600)),
+    ),
+    Font(
+        resId = R.font.jura_wght,
+        weight = FontWeight.Bold,
+        variationSettings = FontVariation.Settings(FontVariation.weight(700)),
+    ),
 )
 
 /**
- * Leica LG1056 geometric camera-engraving typeface reserved selectively for
- * the brand wordmark, connected camera body model, dial stops, transfer
- * top-LCD speed, and subtle format/slot/frame micro-stamps (~10–15%).
+ * Open-source Barlow Semi Condensed typeface (SIL OFL 1.1) for all
+ * telemetry figures, hardware stamps, badges, labels, and body copy; paired
+ * with SystemSans CJK fallback.
  */
-val Lg1056FontFamily = FontFamily(
-    Font(R.font.lg1056_regular, FontWeight.Normal),
-    Font(R.font.lg1056_regular, FontWeight.Medium),
-    Font(R.font.lg1056_regular, FontWeight.SemiBold),
-    Font(R.font.lg1056_regular, FontWeight.Bold),
+val BarlowScFontFamily = FontFamily(
+    Font(R.font.barlow_sc_regular, FontWeight.Normal),
+    Font(R.font.barlow_sc_medium, FontWeight.Medium),
+    Font(R.font.barlow_sc_semibold, FontWeight.SemiBold),
+    Font(R.font.barlow_sc_bold, FontWeight.Bold),
 )
 
 val SystemSansFontFamily = FontFamily.SansSerif
@@ -66,98 +84,100 @@ data class NikonsnapTypeTokens(
 
 val NikonsnapType = NikonsnapTypeTokens(
     displayHero = TextStyle(
-        fontFamily = OpenSansFontFamily,
+        fontFamily = JuraFontFamily,
         fontWeight = FontWeight.Bold,
-        fontSize = 31.sp,
+        fontSize = 32.sp,
         lineHeight = 38.sp,
-        letterSpacing = (-0.5).sp,
+        letterSpacing = 0.2.sp,
     ),
     wordmark = TextStyle(
-        fontFamily = Lg1056FontFamily,
-        fontSize = 20.sp,
+        fontFamily = JuraFontFamily,
+        fontWeight = FontWeight.Bold,
+        fontSize = 21.sp,
         lineHeight = 25.sp,
-        letterSpacing = 0.6.sp,
+        letterSpacing = 0.5.sp,
     ),
     telemetryHero = TextStyle(
-        fontFamily = OpenSansFontFamily,
+        fontFamily = BarlowScFontFamily,
         fontWeight = FontWeight.Bold,
-        fontSize = 48.sp,
-        lineHeight = 52.sp,
-        letterSpacing = (-1.0).sp,
+        fontSize = 50.sp,
+        lineHeight = 54.sp,
+        letterSpacing = (-0.5).sp,
         fontFeatureSettings = "tnum",
     ),
     telemetryLarge = TextStyle(
-        fontFamily = OpenSansFontFamily,
+        fontFamily = BarlowScFontFamily,
         fontWeight = FontWeight.SemiBold,
-        fontSize = 30.sp,
-        lineHeight = 34.sp,
-        letterSpacing = (-0.3).sp,
+        fontSize = 31.sp,
+        lineHeight = 35.sp,
+        letterSpacing = 0.sp,
         fontFeatureSettings = "tnum",
     ),
     telemetryMedium = TextStyle(
-        fontFamily = OpenSansFontFamily,
+        fontFamily = BarlowScFontFamily,
         fontWeight = FontWeight.SemiBold,
-        fontSize = 19.sp,
+        fontSize = 20.sp,
         lineHeight = 24.sp,
         fontFeatureSettings = "tnum",
     ),
     telemetrySmall = TextStyle(
-        fontFamily = OpenSansFontFamily,
+        fontFamily = BarlowScFontFamily,
         fontWeight = FontWeight.Medium,
-        fontSize = 13.5.sp,
+        fontSize = 14.sp,
         lineHeight = 18.sp,
         fontFeatureSettings = "tnum",
     ),
     microStamp = TextStyle(
-        fontFamily = Lg1056FontFamily,
-        fontSize = 10.sp,
-        lineHeight = 13.sp,
-        letterSpacing = 0.85.sp,
+        fontFamily = BarlowScFontFamily,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 11.sp,
+        lineHeight = 14.sp,
+        letterSpacing = 0.75.sp,
         fontFeatureSettings = "tnum",
     ),
     badge = TextStyle(
-        fontFamily = OpenSansFontFamily,
+        fontFamily = BarlowScFontFamily,
         fontWeight = FontWeight.SemiBold,
-        fontSize = 11.sp,
+        fontSize = 11.5.sp,
         lineHeight = 14.sp,
         letterSpacing = 0.35.sp,
         fontFeatureSettings = "tnum",
     ),
     pageTitle = TextStyle(
-        fontFamily = OpenSansFontFamily,
+        fontFamily = JuraFontFamily,
         fontWeight = FontWeight.Bold,
         fontSize = 30.sp,
         lineHeight = 36.sp,
-        letterSpacing = (-0.4).sp,
+        letterSpacing = 0.1.sp,
     ),
     sectionTitle = TextStyle(
-        fontFamily = OpenSansFontFamily,
+        fontFamily = JuraFontFamily,
         fontWeight = FontWeight.SemiBold,
-        fontSize = 17.sp,
+        fontSize = 17.5.sp,
         lineHeight = 22.sp,
     ),
     rowTitle = TextStyle(
-        fontFamily = OpenSansFontFamily,
+        fontFamily = BarlowScFontFamily,
         fontWeight = FontWeight.Medium,
-        fontSize = 15.5.sp,
+        fontSize = 16.sp,
         lineHeight = 21.sp,
     ),
     body = TextStyle(
-        fontFamily = OpenSansFontFamily,
+        fontFamily = BarlowScFontFamily,
         fontWeight = FontWeight.Normal,
         fontSize = 14.5.sp,
         lineHeight = 21.sp,
     ),
     caption = TextStyle(
-        fontFamily = OpenSansFontFamily,
+        fontFamily = BarlowScFontFamily,
         fontWeight = FontWeight.Normal,
         fontSize = 12.5.sp,
         lineHeight = 18.sp,
     ),
     ctaLabel = TextStyle(
-        fontFamily = OpenSansFontFamily,
+        fontFamily = BarlowScFontFamily,
         fontWeight = FontWeight.SemiBold,
-        fontSize = 15.5.sp,
+        fontSize = 16.sp,
         lineHeight = 20.sp,
     ),
 )
@@ -184,7 +204,7 @@ internal fun isLatinFontGlyph(ch: Char): Boolean =
 
 /**
  * Splits [text] into `(segment, isLatinRun)` pairs so Latin/numerals/technical
- * symbols render cleanly in Open Sans (or LG1056 when `cameraAccent = true`)
+ * symbols render cleanly in Jura (titles) or Barlow Semi Condensed (UI & stamps)
  * while CJK characters stay in SystemSans.
  */
 internal fun splitMixedFontRuns(text: String): List<Pair<String, Boolean>> {
@@ -222,9 +242,10 @@ internal fun splitMixedFontRuns(text: String): List<Pair<String, Boolean>> {
 fun buildMixedAnnotatedString(
     text: String,
     cameraAccent: Boolean = false,
+    preferTitleFont: Boolean = false,
 ): AnnotatedString {
     val runs = splitMixedFontRuns(text)
-    val latinFamily = if (cameraAccent) Lg1056FontFamily else OpenSansFontFamily
+    val latinFamily = if (preferTitleFont) JuraFontFamily else BarlowScFontFamily
     return buildAnnotatedString {
         for ((segment, isLatin) in runs) {
             if (isLatin) {
@@ -247,9 +268,8 @@ fun buildMixedAnnotatedString(
 
 /**
  * Renders mixed CJK + Latin/digit text with intentional font pairing:
- * numerals/Latin/technical symbols in Open Sans by default (or LG1056 when
- * [cameraAccent] is enabled for curated camera-engraving moments), and CJK
- * in SystemSans.
+ * Jura for heading/title styles, Barlow Semi Condensed for telemetry/stamps/UI,
+ * and SystemSans for CJK glyphs.
  */
 @Composable
 fun MixedText(
@@ -262,7 +282,10 @@ fun MixedText(
     overflow: TextOverflow = TextOverflow.Clip,
     textAlign: TextAlign? = null,
 ) {
-    val annotated = remember(text, cameraAccent) { buildMixedAnnotatedString(text, cameraAccent) }
+    val preferTitleFont = style.fontFamily == JuraFontFamily && !cameraAccent
+    val annotated = remember(text, cameraAccent, preferTitleFont) {
+        buildMixedAnnotatedString(text, cameraAccent = cameraAccent, preferTitleFont = preferTitleFont)
+    }
     androidx.compose.material3.Text(
         text = annotated,
         modifier = modifier,

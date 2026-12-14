@@ -103,7 +103,7 @@ class TransferEngine(
     private val stageDir: File
         get() = File(
             appContext.getExternalFilesDir(Environment.DIRECTORY_PICTURES),
-            "nikonsnap/staging",
+            "nikonnect/staging",
         ).apply { mkdirs() }
 
     /** Marks interrupted jobs as paused (waiting for reconnect) so the worker can resume them. */
@@ -770,7 +770,7 @@ class TransferEngine(
     private class PausedByUserException : Exception("job paused by user")
 
     companion object {
-        private const val TAG = "Nikonsnap"
+        private const val TAG = "NiKonnect"
         private const val PROGRESS_UPDATE_INTERVAL_MS = 250L
         const val HISTORY_THUMB_MAX_PX = 144
         private const val HISTORY_THUMB_QUALITY = 72
@@ -857,7 +857,7 @@ class TransferEngine(
             captureDate: String,
             isVideo: Boolean = false,
         ): String {
-            val base = if (isVideo) "Movies/Nikonsnap" else "Pictures/Nikonsnap"
+            val base = if (isVideo) "Movies/NiKonnect" else "Pictures/NiKonnect"
             if (!organize) return base
             val modelPart = cameraModel.trim()
                 .replace(Regex("[^A-Za-z0-9._-]"), "_")

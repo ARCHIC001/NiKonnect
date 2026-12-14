@@ -170,7 +170,7 @@ class CameraSession(
     }
 
     private fun createConfiguredClient(network: Network?): PtpIpClient {
-        val c = PtpIpClient(friendlyName = "NikonSnap")
+        val c = PtpIpClient(friendlyName = "NiKonnect")
         c.dialTimeoutMs = 10_000 // match Nikon WMU; cameras answer slowly after waking the radio
         c.keepAliveIntervalMs = keepAliveMs
         c.onDisconnected = { cause -> onLinkLost(cause) }

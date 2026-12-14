@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=1080, initial-scale=1.0"/>
+  <style>
+    
+    @font-face {
+      font-family: 'Jura';
+      src: url('/app/src/main/res/font/jura_wght.ttf') format('truetype');
+      font-weight: 300 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'BarlowSC';
+      src: url('/app/src/main/res/font/barlow_sc_regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'BarlowSC';
+      src: url('/app/src/main/res/font/barlow_sc_medium.ttf') format('truetype');
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'BarlowSC';
+      src: url('/app/src/main/res/font/barlow_sc_semibold.ttf') format('truetype');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'BarlowSC';
+      src: url('/app/src/main/res/font/barlow_sc_bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #06070A;
+      color: #F5F6F8;
+      font-family: 'BarlowSC', 'PingFang SC', 'Hiragino Sans GB', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .poster {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      padding: 58px 64px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(ellipse 900px 680px at 50% 42%, rgba(230, 190, 78, 0.085), transparent 68%),
+        radial-gradient(ellipse 760px 600px at 82% 24%, rgba(122, 153, 194, 0.08), transparent 65%),
+        linear-gradient(180deg, #0D1017 0%, #090A0F 48%, #06070A 100%);
+      overflow: hidden;
+    }
+
+    .poster::before {
+      content: '';
+      position: absolute;
+      inset: 22px;
+      border-radius: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.045);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .bg-reticle-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-reticle-wrap .reticle-svg {
+      display: block;
+    }
+
+    .topbar, .hero-head, .stage, .bottom-area, .footerbar {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Top Brand Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-icon-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+      object-fit: cover;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #E6BE4E, #C99D2E);
+      box-shadow: 0 0 14px rgba(230, 190, 78, 0.65);
+    }
+
+    .brand-wordmark {
+      font-family: 'Jura', 'BarlowSC', sans-serif;
+      font-size: 29px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #F5F6F8;
+      line-height: 1;
+    }
+
+    .brand-wordmark .ni {
+      color: #E6BE4E;
+    }
+
+    .top-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pill-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(230, 190, 78, 0.11);
+      border: 1px solid rgba(230, 190, 78, 0.42);
+      color: #E6BE4E;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .pill-glass {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(22, 24, 32, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #D5D9E4;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    .title-font {
+      font-family: 'Jura', 'PingFang SC', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    .engraved {
+      font-family: 'BarlowSC', sans-serif;
+      letter-spacing: 0.9px;
+    }
+
+    /* Typography Hierarchy */
+    .hero-head {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .hero-head.centered {
+      align-items: center;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: rgba(230, 190, 78, 0.11);
+      border: 1px solid rgba(230, 190, 78, 0.36);
+      color: #E6BE4E;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+    }
+
+    .eyebrow .mini-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #E6BE4E;
+    }
+
+    h1.headline {
+      font-family: 'Jura', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+      font-size: 68px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.6px;
+      color: #F5F6F8;
+    }
+
+    h1.headline.cover-xl {
+      font-size: 74px;
+      line-height: 1.14;
+    }
+
+    h1.headline .gold {
+      background: linear-gradient(135deg, #F5D77F 0%, #E6BE4E 55%, #C99D2E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 25px;
+      line-height: 1.44;
+      color: #9AA1B2;
+      font-weight: 400;
+    }
+
+    .subtitle strong {
+      color: #E5E8F0;
+      font-weight: 600;
+    }
+
+    /* Stage & Phone Hardware Bezel */
+    .stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0;
+    }
+
+    .phone-frame {
+      position: relative;
+      padding: 11px;
+      border-radius: 44px;
+      background: linear-gradient(155deg, rgba(255,255,255,0.22) 0%, rgba(120,128,150,0.16) 28%, rgba(28,32,42,0.95) 65%, rgba(255,255,255,0.12) 100%);
+      box-shadow:
+        0 34px 80px rgba(0, 0, 0, 0.78),
+        0 0 0 1px rgba(255, 255, 255, 0.14),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+
+    .phone-speaker {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(154, 161, 178, 0.35);
+      z-index: 5;
+    }
+
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1080 / 2234;
+      border-radius: 34px;
+      overflow: hidden;
+      background: #090A0F;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    .phone-screen img {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 108.5049%;
+      top: -2.5962%;
+      display: block;
+      user-select: none;
+    }
+
+    .phone-gesture-bar {
+      position: absolute;
+      bottom: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30%;
+      height: 3.5px;
+      border-radius: 99px;
+      background: rgba(245, 246, 248, 0.26);
+      z-index: 4;
+    }
+
+    .phone-glass-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255,255,255,0.065) 0%, transparent 28%, transparent 100%);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .dual-spread {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-elev-up-back {
+      position: relative;
+      z-index: 1;
+      filter: brightness(0.96);
+    }
+
+    .phone-elev-down-front {
+      position: relative;
+      z-index: 3;
+      box-shadow:
+        0 44px 100px rgba(0, 0, 0, 0.88),
+        0 0 0 1px rgba(255, 255, 255, 0.18),
+        inset 0 1px 1px rgba(255, 255, 255, 0.30);
+    }
+
+    /* Floating Callout Badges */
+    .float-chip {
+      position: absolute;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(28, 31, 42, 0.94), rgba(16, 18, 26, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(18px);
+      white-space: nowrap;
+    }
+
+    .float-chip.gold-edge {
+      border-color: rgba(230, 190, 78, 0.50);
+      background: linear-gradient(180deg, rgba(35, 31, 22, 0.95), rgba(18, 17, 14, 0.94));
+    }
+
+    .float-chip .fc-k {
+      font-size: 18px;
+      color: #9AA1B2;
+      font-weight: 500;
+    }
+
+    .float-chip .fc-v {
+      font-size: 20px;
+      color: #F5F6F8;
+      font-weight: 700;
+    }
+
+    .float-chip.gold-edge .fc-v {
+      color: #E6BE4E;
+    }
+
+    /* Smoked Liquid Glass Cards */
+    .glass-card {
+      background: linear-gradient(180deg, rgba(22, 24, 32, 0.88) 0%, rgba(16, 18, 24, 0.78) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.20);
+      border-radius: 26px;
+      padding: 24px 28px;
+    }
+
+    .glass-card.gold-rim {
+      background: linear-gradient(180deg, rgba(36, 31, 20, 0.86) 0%, rgba(18, 17, 14, 0.88) 100%);
+      border-color: rgba(230, 190, 78, 0.45);
+      box-shadow:
+        0 22px 50px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(245, 215, 127, 0.30);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'BarlowSC', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      color: #E6BE4E;
+      margin-bottom: 8px;
+    }
+
+    .card-kicker.sky {
+      color: #8FB4E6;
+    }
+
+    .card-kicker.green {
+      color: #34C77B;
+    }
+
+    .card-title {
+      font-family: 'Jura', 'PingFang SC', sans-serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: #F5F6F8;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .card-desc {
+      font-size: 20px;
+      line-height: 1.48;
+      color: #9AA1B2;
+    }
+
+    .card-desc strong {
+      color: #E8EBF2;
+      font-weight: 600;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .spec-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 19px;
+      font-weight: 600;
+      color: #ECEEF4;
+    }
+
+    .spec-chip.active {
+      background: #F4F5F7;
+      border-color: #F4F5F7;
+      color: #0B0C10;
+    }
+
+    .spec-chip.gold {
+      background: rgba(230, 190, 78, 0.14);
+      border-color: rgba(230, 190, 78, 0.48);
+      color: #E6BE4E;
+    }
+
+    .cover-pill {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 24px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(22, 24, 32, 0.88), rgba(16, 18, 24, 0.78));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .cover-pill-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(230, 190, 78, 0.12);
+      border: 1px solid rgba(230, 190, 78, 0.34);
+      color: #E6BE4E;
+      font-size: 20px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .cover-pill-title {
+      font-family: 'Jura', 'PingFang SC', sans-serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: #F5F6F8;
+      line-height: 1.25;
+    }
+
+    .cover-pill-sub {
+      font-size: 18px;
+      color: #9AA1B2;
+      margin-top: 2px;
+    }
+
+    /* Footer Progress Chrome */
+    .footerbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 18px;
+      margin-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.085);
+    }
+
+    .footer-meta {
+      font-family: 'BarlowSC', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 1.1px;
+      color: #636A7B;
+    }
+
+    .footer-progress {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pager-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pager-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(154, 161, 178, 0.25);
+    }
+
+    .pager-dot.on {
+      width: 24px;
+      background: linear-gradient(90deg, #E6BE4E, #C99D2E);
+    }
+
+    .page-num {
+      font-family: 'Jura', 'BarlowSC', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #9AA1B2;
+    }
+    
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <div class="bg-reticle-wrap" style="padding-top: -6%">
+      
+    <svg class="reticle-svg" width="980" height="980" viewBox="0 0 980 980" style="opacity: 0.95">
+      
+        <defs>
+          <radialGradient id="amberHalo" cx="50%" cy="48%" r="50%">
+            <stop offset="0%" stop-color="#E6BE4E" stop-opacity="0.16"/>
+            <stop offset="48%" stop-color="#C99D2E" stop-opacity="0.06"/>
+            <stop offset="100%" stop-color="#090A0F" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="lensCoating" x1="15%" y1="15%" x2="85%" y2="85%">
+            <stop offset="0%" stop-color="#E6BE4E" stop-opacity="0.38"/>
+            <stop offset="32%" stop-color="#34C77B" stop-opacity="0.22"/>
+            <stop offset="68%" stop-color="#8FB4E6" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#E55366" stop-opacity="0.22"/>
+          </linearGradient>
+        </defs>
+        <circle cx="490.0" cy="490.0" r="480.2" fill="url(#amberHalo)"/>
+        <circle cx="490.0" cy="490.0" r="272.4" fill="none" stroke="url(#lensCoating)" stroke-width="1.8"/>
+        
+      <circle cx="490.0" cy="490.0" r="445.9" fill="none" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1"/>
+      <circle cx="490.0" cy="490.0" r="357.7" fill="none" stroke="#E6BE4E" stroke-opacity="0.22" stroke-width="1"/>
+      <circle cx="490.0" cy="490.0" r="196.2" fill="none" stroke="#9AA1B2" stroke-opacity="0.10" stroke-width="1" stroke-dasharray="4 6"/>
+      <line x1="927.9" y1="490.0" x2="943.9" y2="490.0" stroke="#E6BE4E" stroke-opacity="0.42" stroke-width="1.6"/><line x1="931.7" y1="528.6" x2="936.7" y2="529.1" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="926.7" y1="567.0" x2="931.6" y2="567.9" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="918.3" y1="604.8" x2="923.1" y2="606.1" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="906.7" y1="641.7" x2="911.4" y2="643.4" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="891.9" y1="677.4" x2="896.4" y2="679.5" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="871.8" y1="710.5" x2="880.5" y2="715.5" stroke="#E6BE4E" stroke-opacity="0.28" stroke-width="1.1"/><line x1="853.2" y1="744.3" x2="857.3" y2="747.2" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="829.7" y1="775.0" x2="833.5" y2="778.2" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="803.5" y1="803.5" x2="807.1" y2="807.1" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="775.0" y1="829.7" x2="778.2" y2="833.5" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="744.3" y1="853.2" x2="747.2" y2="857.3" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="710.5" y1="871.8" x2="715.5" y2="880.5" stroke="#E6BE4E" stroke-opacity="0.28" stroke-width="1.1"/><line x1="677.4" y1="891.9" x2="679.5" y2="896.4" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="641.7" y1="906.7" x2="643.4" y2="911.4" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="604.8" y1="918.3" x2="606.1" y2="923.1" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="567.0" y1="926.7" x2="567.9" y2="931.6" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="528.6" y1="931.7" x2="529.1" y2="936.7" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="490.0" y1="927.9" x2="490.0" y2="943.9" stroke="#E6BE4E" stroke-opacity="0.42" stroke-width="1.6"/><line x1="451.4" y1="931.7" x2="450.9" y2="936.7" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="413.0" y1="926.7" x2="412.1" y2="931.6" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="375.2" y1="918.3" x2="373.9" y2="923.1" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="338.3" y1="906.7" x2="336.6" y2="911.4" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="302.6" y1="891.9" x2="300.5" y2="896.4" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="269.6" y1="871.8" x2="264.6" y2="880.5" stroke="#E6BE4E" stroke-opacity="0.28" stroke-width="1.1"/><line x1="235.7" y1="853.2" x2="232.8" y2="857.3" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="205.0" y1="829.7" x2="201.8" y2="833.5" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="176.5" y1="803.5" x2="172.9" y2="807.1" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="150.3" y1="775.0" x2="146.5" y2="778.2" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="126.8" y1="744.3" x2="122.7" y2="747.2" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="108.2" y1="710.5" x2="99.5" y2="715.5" stroke="#E6BE4E" stroke-opacity="0.28" stroke-width="1.1"/><line x1="88.1" y1="677.4" x2="83.6" y2="679.5" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="73.3" y1="641.7" x2="68.6" y2="643.4" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="61.7" y1="604.8" x2="56.9" y2="606.1" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="53.3" y1="567.0" x2="48.4" y2="567.9" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="48.3" y1="528.6" x2="43.3" y2="529.1" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="52.1" y1="490.0" x2="36.1" y2="490.0" stroke="#E6BE4E" stroke-opacity="0.42" stroke-width="1.6"/><line x1="48.3" y1="451.4" x2="43.3" y2="450.9" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="53.3" y1="413.0" x2="48.4" y2="412.1" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="61.7" y1="375.2" x2="56.9" y2="373.9" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="73.3" y1="338.3" x2="68.6" y2="336.6" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="88.1" y1="302.6" x2="83.6" y2="300.5" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="108.2" y1="269.5" x2="99.5" y2="264.5" stroke="#E6BE4E" stroke-opacity="0.28" stroke-width="1.1"/><line x1="126.8" y1="235.7" x2="122.7" y2="232.8" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="150.3" y1="205.0" x2="146.5" y2="201.8" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="176.5" y1="176.5" x2="172.9" y2="172.9" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="205.0" y1="150.3" x2="201.8" y2="146.5" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="235.7" y1="126.8" x2="232.8" y2="122.7" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="269.5" y1="108.2" x2="264.5" y2="99.5" stroke="#E6BE4E" stroke-opacity="0.28" stroke-width="1.1"/><line x1="302.6" y1="88.1" x2="300.5" y2="83.6" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="338.3" y1="73.3" x2="336.6" y2="68.6" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="375.2" y1="61.7" x2="373.9" y2="56.9" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="413.0" y1="53.3" x2="412.1" y2="48.4" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="451.4" y1="48.3" x2="450.9" y2="43.3" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="490.0" y1="52.1" x2="490.0" y2="36.1" stroke="#E6BE4E" stroke-opacity="0.42" stroke-width="1.6"/><line x1="528.6" y1="48.3" x2="529.1" y2="43.3" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="567.0" y1="53.3" x2="567.9" y2="48.4" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="604.8" y1="61.7" x2="606.1" y2="56.9" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="641.7" y1="73.3" x2="643.4" y2="68.6" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="677.4" y1="88.1" x2="679.5" y2="83.6" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="710.5" y1="108.2" x2="715.5" y2="99.5" stroke="#E6BE4E" stroke-opacity="0.28" stroke-width="1.1"/><line x1="744.3" y1="126.8" x2="747.2" y2="122.7" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="775.0" y1="150.3" x2="778.2" y2="146.5" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="803.5" y1="176.5" x2="807.1" y2="172.9" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="829.7" y1="205.0" x2="833.5" y2="201.8" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="853.2" y1="235.7" x2="857.3" y2="232.8" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="871.8" y1="269.5" x2="880.5" y2="264.5" stroke="#E6BE4E" stroke-opacity="0.28" stroke-width="1.1"/><line x1="891.9" y1="302.6" x2="896.4" y2="300.5" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="906.7" y1="338.3" x2="911.4" y2="336.6" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="918.3" y1="375.2" x2="923.1" y2="373.9" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="926.7" y1="413.0" x2="931.6" y2="412.1" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="931.7" y1="451.4" x2="936.7" y2="450.9" stroke="#E6BE4E" stroke-opacity="0.14" stroke-width="0.7"/><line x1="836.7" y1="490.0" x2="847.7" y2="490.0" stroke="#E6BE4E" stroke-opacity="0.34" stroke-width="1.1"/><line x1="830.7" y1="581.3" x2="835.5" y2="582.6" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="795.4" y1="666.3" x2="799.8" y2="668.8" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="739.4" y1="739.4" x2="742.9" y2="742.9" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="666.4" y1="795.4" x2="668.9" y2="799.8" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="581.3" y1="830.7" x2="582.6" y2="835.5" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="490.0" y1="836.7" x2="490.0" y2="847.7" stroke="#E6BE4E" stroke-opacity="0.34" stroke-width="1.1"/><line x1="398.7" y1="830.7" x2="397.4" y2="835.5" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="313.7" y1="795.4" x2="311.2" y2="799.8" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="240.6" y1="739.4" x2="237.1" y2="742.9" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="184.6" y1="666.3" x2="180.2" y2="668.8" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="149.3" y1="581.3" x2="144.5" y2="582.6" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="143.3" y1="490.0" x2="132.3" y2="490.0" stroke="#E6BE4E" stroke-opacity="0.34" stroke-width="1.1"/><line x1="149.3" y1="398.7" x2="144.5" y2="397.4" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="184.6" y1="313.6" x2="180.2" y2="311.1" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="240.6" y1="240.6" x2="237.1" y2="237.1" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="313.6" y1="184.6" x2="311.1" y2="180.2" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="398.7" y1="149.3" x2="397.4" y2="144.5" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="490.0" y1="143.3" x2="490.0" y2="132.3" stroke="#E6BE4E" stroke-opacity="0.34" stroke-width="1.1"/><line x1="581.3" y1="149.3" x2="582.6" y2="144.5" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="666.4" y1="184.6" x2="668.9" y2="180.2" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="739.4" y1="240.6" x2="742.9" y2="237.1" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="795.4" y1="313.6" x2="799.8" y2="311.1" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/><line x1="830.7" y1="398.7" x2="835.5" y2="397.4" stroke="#E6BE4E" stroke-opacity="0.16" stroke-width="1.1"/>
+      <path d="M 286.9 264.9 L 264.9 264.9 L 264.9 286.9" fill="none" stroke="#E6BE4E" stroke-opacity="0.34" stroke-width="1.5" stroke-linecap="round"/><path d="M 693.1 264.9 L 715.1 264.9 L 715.1 286.9" fill="none" stroke="#E6BE4E" stroke-opacity="0.34" stroke-width="1.5" stroke-linecap="round"/><path d="M 693.1 715.1 L 715.1 715.1 L 715.1 693.1" fill="none" stroke="#E6BE4E" stroke-opacity="0.34" stroke-width="1.5" stroke-linecap="round"/><path d="M 286.9 715.1 L 264.9 715.1 L 264.9 693.1" fill="none" stroke="#E6BE4E" stroke-opacity="0.34" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    
+    </div>
+
+    <header class="topbar">
+      <div class="brand-lockup">
+        <img class="brand-icon-thumb" src="/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="NiKonnect"/>
+        <span class="brand-wordmark"><span class="ni">Ni</span>Konnect</span>
+      </div>
+      <div class="top-meta">
+        <span class="pill-glass">OPEN SOURCE · v2.0.0</span>
+        <span class="pill-gold title-font">01 / 07</span>
+      </div>
+    </header>
+
+    
+    <section class="hero-head centered" style="margin-top: 16px;">
+      <div class="eyebrow"><span class="mini-dot"></span><span>开源免费 · 全新 v2.0.0 · 专为尼康打造</span></div>
+      <h1 class="headline cover-xl">告别笨重传图套件<br/><span class="gold">尼康极速无线工作流</span></h1>
+      <p class="subtitle">直连相机热点 · AI Ultra HDR · 10-bit HIF · N-Log 调色直出</p>
+    </section>
+    
+
+    <main class="stage">
+      
+    <div class="phone-frame " style="width: 454px;transform: translateY(14px);">
+      <div class="phone-speaker"></div>
+      <div class="phone-screen">
+        <img src="/docs/screenshots/connect-fx-z8.png" alt="NiKonnect UI"/>
+        <div class="phone-gesture-bar"></div>
+        <div class="phone-glass-sheen"></div>
+      </div>
+    </div>
+    
+    </main>
+
+    <section class="bottom-area">
+      
+    <div class="grid-2">
+      <div class="cover-pill">
+        <div class="cover-pill-icon engraved">AI</div>
+        <div>
+          <div class="cover-pill-title">AI Ultra HDR 升格</div>
+          <div class="cover-pill-sub">普通 JPG 一键点亮高光层次</div>
+        </div>
+      </div>
+      <div class="cover-pill">
+        <div class="cover-pill-icon engraved">10b</div>
+        <div>
+          <div class="cover-pill-title">10-bit HIF 不发灰</div>
+          <div class="cover-pill-sub">原生 HLG 映射与 4 格式导出</div>
+        </div>
+      </div>
+      <div class="cover-pill">
+        <div class="cover-pill-icon engraved">LUT</div>
+        <div>
+          <div class="cover-pill-title">10 款 3D LUT 直出</div>
+          <div class="cover-pill-sub">N-Log 实时套色 · 保留原帧率</div>
+        </div>
+      </div>
+      <div class="cover-pill">
+        <div class="cover-pill-icon" style="color:#34C77B;border-color:rgba(52,199,123,0.35);background:rgba(52,199,123,0.12);">✓</div>
+        <div>
+          <div class="cover-pill-title">100% 本地零追踪</div>
+          <div class="cover-pill-sub">无需登录 · 开源无广告</div>
+        </div>
+      </div>
+    </div>
+    
+    </section>
+
+    <footer class="footerbar">
+      <div class="footer-meta">NIKON Z SERIES · ANDROID 13+ · v2.0.0 · 100% LOCAL</div>
+      <div class="footer-progress">
+        <div class="pager-dots"><span class="pager-dot on"></span><span class="pager-dot"></span><span class="pager-dot"></span><span class="pager-dot"></span><span class="pager-dot"></span><span class="pager-dot"></span><span class="pager-dot"></span></div>
+        <span class="page-num">01 / 07</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

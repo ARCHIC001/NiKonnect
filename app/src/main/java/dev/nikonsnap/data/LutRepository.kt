@@ -17,7 +17,7 @@ import java.util.UUID
 
 enum class LutCategory(val label: String) {
     OFFICIAL("尼康 / RED 官方"),
-    ORIGINAL("NikonSnap 自研"),
+    ORIGINAL("NiKonnect 自研"),
     CUSTOM("自定义 .cube"),
 }
 
@@ -253,7 +253,7 @@ class LutRepository(private val appContext: Context) {
             ),
             LutPreset(
                 id = "builtin_ns_neutral",
-                name = "NikonSnap Neutral",
+                name = "NiKonnect Neutral",
                 shortTag = "Neutral",
                 subtitle = "自研自然通透还原",
                 isBuiltIn = true,
@@ -262,7 +262,7 @@ class LutRepository(private val appContext: Context) {
             ),
             LutPreset(
                 id = "builtin_ns_admiralty",
-                name = "NikonSnap Admiralty",
+                name = "NiKonnect Admiralty",
                 shortTag = "Admiralty",
                 subtitle = "自研港风胶片 · Admiralty",
                 isBuiltIn = true,
@@ -271,7 +271,7 @@ class LutRepository(private val appContext: Context) {
             ),
             LutPreset(
                 id = "builtin_ns_causeway",
-                name = "NikonSnap Causeway",
+                name = "NiKonnect Causeway",
                 shortTag = "Causeway",
                 subtitle = "自研港风胶片 · Causeway",
                 isBuiltIn = true,
@@ -280,7 +280,7 @@ class LutRepository(private val appContext: Context) {
             ),
             LutPreset(
                 id = "builtin_ns_diamond",
-                name = "NikonSnap Diamond",
+                name = "NiKonnect Diamond",
                 shortTag = "Diamond",
                 subtitle = "自研港风胶片 · Diamond",
                 isBuiltIn = true,
@@ -289,7 +289,7 @@ class LutRepository(private val appContext: Context) {
             ),
             LutPreset(
                 id = "builtin_ns_monkok",
-                name = "NikonSnap Monkok",
+                name = "NiKonnect Monkok",
                 shortTag = "Monkok",
                 subtitle = "自研港风胶片 · Monkok",
                 isBuiltIn = true,

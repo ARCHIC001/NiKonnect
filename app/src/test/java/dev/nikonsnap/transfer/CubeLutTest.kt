@@ -91,7 +91,7 @@ class CubeLutTest {
     }
 
     @Test
-    fun `bundled official and NikonSnap self-developed nlut assets load cleanly`() {
+    fun `bundled official and NiKonnect self-developed nlut assets load cleanly`() {
         val assetsRoot = listOf(
             File("src/main/assets"),
             File("app/src/main/assets"),

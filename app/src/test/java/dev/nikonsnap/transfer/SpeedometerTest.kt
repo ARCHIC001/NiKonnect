@@ -38,27 +38,27 @@ class SpeedometerTest {
     @Test
     fun `buildMediaStoreRelativePath organizes by model and YYYYMM when enabled`() {
         assertEquals(
-            "Pictures/Nikonsnap",
+            "Pictures/NiKonnect",
             TransferEngine.buildMediaStoreRelativePath(false, "NIKON Z 8", "2026:08:01 10:00:00"),
         )
         assertEquals(
-            "Pictures/Nikonsnap/NIKON_Z_8/202608",
+            "Pictures/NiKonnect/NIKON_Z_8/202608",
             TransferEngine.buildMediaStoreRelativePath(true, "NIKON Z 8", "2026:08:01 10:00:00"),
         )
         assertEquals(
-            "Pictures/Nikonsnap/Z_8/202612",
+            "Pictures/NiKonnect/Z_8/202612",
             TransferEngine.buildMediaStoreRelativePath(true, "Z 8", "20261207T140000"),
         )
         assertEquals(
-            "Pictures/Nikonsnap",
+            "Pictures/NiKonnect",
             TransferEngine.buildMediaStoreRelativePath(true, "", ""),
         )
         assertEquals(
-            "Movies/Nikonsnap",
+            "Movies/NiKonnect",
             TransferEngine.buildMediaStoreRelativePath(false, "NIKON Z 8", "2026:08:01 10:00:00", isVideo = true),
         )
         assertEquals(
-            "Movies/Nikonsnap/NIKON_Z_8/202608",
+            "Movies/NiKonnect/NIKON_Z_8/202608",
             TransferEngine.buildMediaStoreRelativePath(true, "NIKON Z 8", "2026:08:01 10:00:00", isVideo = true),
         )
     }

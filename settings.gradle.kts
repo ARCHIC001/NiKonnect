@@ -19,7 +19,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "nikonsnap"
+rootProject.name = "NiKonnect"
 include(":app")
 include(":ptpip")
 include(":mockcamera")
