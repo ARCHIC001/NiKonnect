@@ -6,11 +6,11 @@
 
 **专为尼康相机打造的开源极速无线传图、AI Ultra HDR 增强与 3D LUT 视频调色助手**
 
-[![Android](https://img.shields.io/badge/Android-13%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/ARCHIC001/NikonSnap/releases)
-[![Release](https://img.shields.io/badge/Version-v2.0.0-E6BE4E?style=flat-square)](https://github.com/ARCHIC001/NikonSnap/releases)
-[![Nikon Z](https://img.shields.io/badge/Nikon-Z%20Series%20Ready-FFE600?style=flat-square)](https://github.com/ARCHIC001/NikonSnap)
-[![Features](https://img.shields.io/badge/Features-Ultra%20HDR%20%C2%B7%2010--bit%20HIF%20%C2%B7%2010%203D%20LUTs-555555?style=flat-square)](https://github.com/ARCHIC001/NikonSnap)
-[![Privacy](https://img.shields.io/badge/Privacy-100%25%20Local-444444?style=flat-square)](https://github.com/ARCHIC001/NikonSnap)
+[![Android](https://img.shields.io/badge/Android-13%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/ARCHIC001/NiKonnect/releases)
+[![Release](https://img.shields.io/badge/Version-v2.0.0-E6BE4E?style=flat-square)](https://github.com/ARCHIC001/NiKonnect/releases)
+[![Nikon Z](https://img.shields.io/badge/Nikon-Z%20Series%20Ready-FFE600?style=flat-square)](https://github.com/ARCHIC001/NiKonnect)
+[![Features](https://img.shields.io/badge/Features-Ultra%20HDR%20%C2%B7%2010--bit%20HIF%20%C2%B7%2010%203D%20LUTs-555555?style=flat-square)](https://github.com/ARCHIC001/NiKonnect)
+[![Privacy](https://img.shields.io/badge/Privacy-100%25%20Local-444444?style=flat-square)](https://github.com/ARCHIC001/NiKonnect)
 
 脱离笨重耗电的官方套件。极速直连相机热点、原画质传输照片与视频、自动升级安卓原生 Ultra HDR、一键解决尼康 10-bit `.HIF` 偏灰问题，并内置 10 款官方及自研 3D LUT 支持 N-Log 灰片实时调色直出分享。
 
@@ -18,11 +18,11 @@
 
 ---
 
-## v2.0.0 焕新升级
+## v2.0.0 美学焕新与功能升级
 
-- **全新品牌与无版权合规体系**：正式更名为 **NiKonnect**，更换全新光学镀膜镜头图标，全界面采用开源 `Jura`（标题字标）与 `Barlow Semi Condensed`（精密刻度与遥测数字）双字体排版，轻巧纯净、零专有字体依赖。
-- **传输体验精修**：总进度条精准映射整批任务完成度与「剩余数据量」，历史记录新增银色 **`AI HDR`** 角标、`144×144` 紧凑缩略图缓存与点击直达系统相册看图/看视频。
-- **相册与排序优化**：默认时间从早到晚（与相机扫描顺序一致），精确解析 EXIF / NEF / HIF / MOV 方向元数据防止竖拍倒置，跨页面保持筛选条件不丢失，并清晰标注 `NEF+JPG` / `NEF+HIF` 组合拍档。
+- **全新视觉与工业美学**：正式焕新为 **NiKonnect**，启用全新光学镀膜镜头桌面图标；主界面采用金色 **`Ni`** + 白色 **`Konnect`** 双色字标，全套界面搭配 **`Jura`**（几何标题）与 **`Barlow Semi Condensed`**（精密刻度与遥测数字）双字体排版，呈现更精致的相机机械审美。
+- **传输体验全面打磨**：大进度条精准反映整批队列总进度与「剩余数据量」，历史记录新增银色 **`AI HDR`** 角标、`144×144` 紧凑缩略图缓存以及点击条目直达系统相册查看照片或视频。
+- **相册浏览与筛选精修**：默认按拍摄时间从早到晚排序与加载保持一致，精准解析 EXIF / NEF / HIF / MOV 方向元数据防止竖拍倒置，跨页面保持筛选条件不丢失，并清晰标注 **`NEF+JPG` / `NEF+HIF`** 组合拍档。
 
 ---
 
@@ -156,7 +156,7 @@
 ## 操作使用手册
 
 ### 一、下载与安装
-1. 前往 GitHub [Releases 页面](https://github.com/ARCHIC001/NikonSnap/releases) 下载最新安装包 **`NiKonnect-v2.0.0.apk`**（支持 **Android 13 及以上**系统的手机与平板）。
+1. 前往 GitHub [Releases 页面](https://github.com/ARCHIC001/NiKonnect/releases) 下载最新安装包 **`NiKonnect-v2.0.0.apk`**（支持 **Android 13 及以上**系统的手机与平板）。
 2. 在手机上允许安装未知来源应用后完成安装，首次打开请按提示授予附近 Wi-Fi 设备或传输通知权限。
 
 ### 二、连接相机

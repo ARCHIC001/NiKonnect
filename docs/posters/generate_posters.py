@@ -1111,7 +1111,7 @@ def poster_07_transfer_opensource() -> str:
               <span class="title-font" style="font-size:25px;font-weight:700;color:#F5F6F8;"><span style="color:#E6BE4E;">Ni</span>Konnect · GitHub 开源</span>
               <span class="pill-gold title-font" style="padding:4px 12px;font-size:15px;">v2.0.0</span>
             </div>
-            <div style="font-size:26px;font-weight:700;color:#E6BE4E;letter-spacing:-0.1px;">github.com/ARCHIC001/NikonSnap</div>
+            <div style="font-size:26px;font-weight:700;color:#E6BE4E;letter-spacing:-0.1px;">github.com/ARCHIC001/NiKonnect</div>
           </div>
         </div>
         <div style="text-align:right;">
